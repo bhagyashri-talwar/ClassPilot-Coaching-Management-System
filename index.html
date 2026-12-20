@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassPilot | Student Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>ClassPilot</h2>
+                <span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#add-student" class="nav-link">
+                <span>＋</span> Add Student
+            </a>
+
+            <a href="#students" class="nav-link">
+                <span>♙</span> Students
+            </a>
+
+            <a href="#manage-student" class="nav-link">
+                <span>⚙</span> Manage Students
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help-icon">✦</div>
+            <h3>Welcome!</h3>
+            <p>Manage your coaching institute easily with ClassPilot.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <p class="topbar-small">COACHING INSTITUTE MANAGEMENT</p>
+                <h2>Student Dashboard</h2>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">WELCOME TO CLASSPILOT</span>
+                    <h1>Manage your students<br>with confidence.</h1>
+                    <p>Your institute management, simplified.</p>
+
+                    <a href="#add-student" class="banner-button">
+                        + Add New Student
+                    </a>
+                </div>
+
+                <div class="banner-art">🎓</div>
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Here's what's happening at your institute.</p>
+                </div>
+            </div>
+
+
+            <div class="dashboard-container">
+
+                <div class="dashboard-card students-card">
+                    <div class="card-top">
+                        <span class="stat-icon">♙</span>
+                        <span class="stat-label">STUDENT RECORDS</span>
+                    </div>
+
+                    <h2>{{ total_students }}</h2>
+                    <p>Total Students</p>
+                    <div class="card-bottom">Registered student records</div>
+                </div>
+
+
+                <div class="dashboard-card enquiries-card">
+                    <div class="card-top">
+                        <span class="stat-icon">✉</span>
+                        <span class="stat-label">ENQUIRIES</span>
+                    </div>
+
+                    <h2>{{ total_students }}</h2>
+                    <p>Total Enquiries</p>
+                    <div class="card-bottom">Available enquiry records</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD STUDENT -->
+        <section id="add-student" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Add New Student</h2>
+                    <p>Enter student information to create a new record.</p>
+                </div>
+                <span class="section-number">01</span>
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="form-card-heading">
+                    <div class="form-icon purple-icon">＋</div>
+                    <div>
+                        <h3>Student Information</h3>
+                        <p>Fill in all the required details below.</p>
+                    </div>
+                </div>
+
+
+                <form action="{{ url_for('main.add_enquiry') }}" method="POST">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Student Name</label>
+                            <input type="text"
+                                   name="name"
+                                   placeholder="Enter full name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel"
+                                   name="phone"
+                                   placeholder="Enter 10 digit number"
+                                   pattern="[0-9]{10}"
+                                   maxlength="10"
+                                   title="Enter exactly 10 digits"
+                                   required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Course Name</label>
+                            <input type="text"
+                                   name="course"
+                                   placeholder="Example: Python, Java, AIML..."
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            + Add Student
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH STUDENT -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Find a Student</h2>
+                    <p>Quickly search student records by name.</p>
+                </div>
+            </div>
+
+
+            <div class="search-card">
+
+                <form action="{{ url_for('main.search_enquiry') }}" method="GET">
+
+                    <div class="search-input-wrap">
+                        <span>⌕</span>
+
+                        <input type="text"
+                               name="name"
+                               placeholder="Search student by name..."
+                               value="{{ search_name }}"
+                               required>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Search Student
+                    </button>
+
+                    <a href="{{ url_for('main.home') }}" class="reset-button">
+                        Show All
+                    </a>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT TABLE -->
+        <section id="students" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student Directory</h2>
+                    <p>View and access all student information.</p>
+                </div>
+
+                <span class="record-count">
+                    {{ students|length }} Records
+                </span>
+            </div>
+
+
+            <div class="table-card">
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>STUDENT ID</th>
+                                <th>STUDENT NAME</th>
+                                <th>PHONE NUMBER</th>
+                                <th>COURSE</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for student in students %}
+
+                            <tr>
+                                <td>
+                                    <span class="student-id">#{{ student[0] }}</span>
+                                </td>
+
+                                <td>
+                                    <div class="student-name">
+                                        <div class="student-avatar">
+                                            {{ student[1][0]|upper }}
+                                        </div>
+                                        <strong>{{ student[1] }}</strong>
+                                    </div>
+                                </td>
+
+                                <td>{{ student[2] }}</td>
+
+                                <td>
+                                    <span class="course-badge">
+                                        {{ student[3] }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a class="view-button"
+                                       href="{{ url_for('main.student_details', student_id=student[0]) }}">
+                                        View Details →
+                                    </a>
+                                </td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    <div>📂</div>
+                                    No students found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPDATE AND DELETE -->
+        <section id="manage-student" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Manage Student Records</h2>
+                    <p>Update course information or remove a student record.</p>
+                </div>
+            </div>
+
+
+            <div class="management-grid">
+
+                <!-- UPDATE -->
+                <div class="management-card">
+
+                    <div class="management-icon update-icon">✎</div>
+
+                    <h3>Update Student Course</h3>
+                    <p>Change the course assigned to an existing student.</p>
+
+                    <form action="{{ url_for('main.update_enquiry') }}" method="POST">
+
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="number"
+                                   name="student_id"
+                                   placeholder="Enter Student ID"
+                                   min="1"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>New Course</label>
+                            <input type="text"
+                                   name="course"
+                                   placeholder="Enter new course"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="primary-button full-button">
+                            Update Course
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- DELETE -->
+                <div class="management-card delete-card">
+
+                    <div class="management-icon delete-icon">⌫</div>
+
+                    <h3>Delete Student</h3>
+                    <p>Remove an existing student record from the database.</p>
+
+                    <form action="{{ url_for('main.delete_enquiry') }}"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="number"
+                                   name="student_id"
+                                   placeholder="Enter Student ID"
+                                   min="1"
+                                   required>
+                        </div>
+
+                        <div class="delete-warning">
+                            ⚠ Please verify the Student ID before deleting.
+                        </div>
+
+                        <button type="submit" class="danger-button full-button">
+                            Delete Student
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-brand">ClassPilot</div>
+            <p>Coaching Institute Management System</p>
+            <span>© 2026 ClassPilot. Built for smarter institute management.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
