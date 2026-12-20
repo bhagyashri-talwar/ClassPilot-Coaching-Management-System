@@ -1,4 +1,4 @@
-ClassPilot – Coaching Institute Management System
+# ClassPilot – Coaching Institute Management System
 
 ClassPilot is a web-based application designed to help coaching institutes manage student enquiries easily.
 
